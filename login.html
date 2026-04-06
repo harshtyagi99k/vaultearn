@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Join VaultEarn — Start Earning</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    body { min-height:100vh; display:flex; align-items:center; justify-content:center; padding:80px 20px 40px; }
+    .auth-container { position:relative; z-index:2; width:100%; max-width:460px; }
+    .auth-logo { text-align:center; margin-bottom:36px; }
+    .auth-logo a { font-family:'Clash Display',sans-serif; font-size:1.8rem; font-weight:700; color:var(--gold); text-decoration:none; display:inline-flex; align-items:center; gap:10px; }
+    .auth-logo a span { color:var(--text-primary); }
+    .auth-card { background:var(--bg-card); border:1px solid var(--border); border-radius:var(--radius-xl); padding:44px; backdrop-filter:blur(20px); position:relative; overflow:hidden; }
+    .auth-card::before { content:''; position:absolute; top:-80px; left:50%; transform:translateX(-50%); width:300px; height:300px; background:radial-gradient(circle,var(--gold-glow),transparent 70%); pointer-events:none; }
+    .auth-tabs { display:flex; background:rgba(255,255,255,.03); border:1px solid var(--border); border-radius:var(--radius-sm); padding:4px; margin-bottom:32px; }
+    .auth-tab { flex:1; padding:10px; border:none; background:transparent; color:var(--text-muted); font-family:'Sora',sans-serif; font-size:.875rem; font-weight:600; cursor:pointer; border-radius:6px; transition:all .3s; }
+    .auth-tab.active { color:#000; background:var(--gold); }
+    .auth-form { display:none; }
+    .auth-form.active { display:block; }
+    .form-group { margin-bottom:18px; }
+    .form-group label { display:block; font-size:.78rem; font-weight:600; letter-spacing:.5px; color:var(--text-secondary); margin-bottom:7px; text-transform:uppercase; }
+    .form-group input { width:100%; padding:13px 16px; background:rgba(255,255,255,.04); border:1px solid var(--border); border-radius:var(--radius-sm); color:var(--text-primary); font-family:'Sora',sans-serif; font-size:.9rem; transition:all .3s; outline:none; }
+    .form-group input::placeholder { color:var(--text-muted); }
+    .form-group input:focus { border-color:var(--gold); background:rgba(240,180,41,.05); box-shadow:0 0 0 4px var(--gold-glow); }
+    .form-row { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+    .submit-btn { width:100%; padding:15px; background:var(--gold); color:#000; border:none; border-radius:var(--radius-sm); font-family:'Sora',sans-serif; font-size:1rem; font-weight:700; cursor:pointer; transition:all .3s; margin-top:6px; display:flex; align-items:center; justify-content:center; gap:10px; }
+    .submit-btn:hover:not(:disabled) { background:#fff; transform:translateY(-2px); box-shadow:0 8px 32px var(--gold-glow); }
+    .submit-btn:disabled { opacity:.6; cursor:not-allowed; transform:none !important; }
+    .spinner { width:18px; height:18px; border:2px solid rgba(0,0,0,.3); border-top-color:#000; border-radius:50%; animation:spin .7s linear infinite; display:none; }
+    @keyframes spin { to { transform:rotate(360deg); } }
+    .alert-msg { padding:12px 16px; border-radius:var(--radius-sm); font-size:.85rem; margin-bottom:14px; display:none; }
+    .alert-error { background:rgba(255,85,85,.1); border:1px solid rgba(255,85,85,.3); color:#ff6666; }
+    .alert-success { background:rgba(0,230,118,.1); border:1px solid rgba(0,230,118,.3); color:#00e676; }
+    .perks { margin-top:28px; display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+    .perk { display:flex; align-items:center; gap:8px; font-size:.78rem; color:var(--text-secondary); }
+    .perk-icon { color:var(--green); }
+    .back-link { position:fixed; top:24px; left:28px; z-index:200; display:flex; align-items:center; gap:8px; color:var(--text-secondary); text-decoration:none; font-size:.875rem; transition:color .3s; }
+    .back-link:hover { color:var(--gold); }
+    .divider { display:flex; align-items:center; gap:16px; margin:18px 0; color:var(--text-muted); font-size:.78rem; }
+    .divider::before,.divider::after { content:''; flex:1; height:1px; background:var(--border); }
+  </style>
+</head>
+<body>
+
+<canvas id="bg-canvas"></canvas>
+<div class="orb orb-1"></div>
+<div class="orb orb-2"></div>
+<a href="index.html" class="back-link">← Back to Home</a>
+
+<div class="auth-container">
+  <div class="auth-logo">
+    <a href="index.html"><div class="logo-icon">💰</div>Vault<span>Earn</span></a>
+  </div>
+  <div class="auth-card">
+    <div class="auth-tabs">
+      <button class="auth-tab active" id="tab-signup" onclick="switchTab('signup')">Create Account</button>
+      <button class="auth-tab" id="tab-login" onclick="switchTab('login')">Sign In</button>
+    </div>
+
+    <!-- SIGNUP FORM -->
+    <div class="auth-form active" id="signup-form">
+      <div id="signup-alert" class="alert-msg"></div>
+      <div class="form-row">
+        <div class="form-group"><label>First Name</label><input type="text" id="s-fname" placeholder="Rahul"/></div>
+        <div class="form-group"><label>Last Name</label><input type="text" id="s-lname" placeholder="Sharma"/></div>
+      </div>
+      <div class="form-group"><label>Email Address</label><input type="email" id="s-email" placeholder="you@example.com"/></div>
+      <div class="form-group"><label>Password</label><input type="password" id="s-pass" placeholder="Min 8 characters"/></div>
+      <div class="form-group"><label>Referral Code (Optional)</label><input type="text" id="s-ref" placeholder="Enter code for $3 bonus"/></div>
+      <button class="submit-btn" id="signup-btn" onclick="doSignup()">
+        <div class="spinner" id="signup-spinner"></div>
+        <span id="signup-btn-text">Start Earning for Free →</span>
+      </button>
+      <div style="text-align:center;margin-top:18px;font-size:.75rem;color:var(--text-muted)">
+        By signing up you agree to our <a href="#" style="color:var(--gold)">Terms</a> & <a href="#" style="color:var(--gold)">Privacy Policy</a>
+      </div>
+    </div>
+
+    <!-- LOGIN FORM -->
+    <div class="auth-form" id="login-form">
+      <div id="login-alert" class="alert-msg"></div>
+      <div class="form-group"><label>Email Address</label><input type="email" id="l-email" placeholder="you@example.com"/></div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="l-pass" placeholder="Your password"/>
+        <div style="text-align:right;margin-top:6px"><a href="#" style="font-size:.76rem;color:var(--gold)">Forgot password?</a></div>
+      </div>
+      <button class="submit-btn" id="login-btn" onclick="doLogin()">
+        <div class="spinner" id="login-spinner"></div>
+        <span id="login-btn-text">Sign In to Dashboard →</span>
+      </button>
+    </div>
+
+    <div class="perks">
+      <div class="perk"><span class="perk-icon">✓</span> No credit card</div>
+      <div class="perk"><span class="perk-icon">✓</span> Instant access</div>
+      <div class="perk"><span class="perk-icon">✓</span> Withdraw from $1</div>
+      <div class="perk"><span class="perk-icon">✓</span> 24h payouts</div>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+<script>
+  function switchTab(tab) {
+    ['signup','login'].forEach(t => {
+      document.getElementById('tab-'+t).classList.toggle('active', t===tab);
+      document.getElementById(t+'-form').classList.toggle('active', t===tab);
+    });
+  }
+
+  function showAlert(id, msg, type) {
+    const el = document.getElementById(id);
+    el.textContent = msg;
+    el.className = 'alert-msg alert-'+type;
+    el.style.display = 'block';
+  }
+
+  function setLoading(prefix, loading, defaultText) {
+    document.getElementById(prefix+'-btn').disabled = loading;
+    document.getElementById(prefix+'-spinner').style.display = loading ? 'block' : 'none';
+    document.getElementById(prefix+'-btn-text').textContent = loading ? 'Please wait…' : defaultText;
+  }
+
+  async function doSignup() {
+    const fname = document.getElementById('s-fname').value.trim();
+    const lname = document.getElementById('s-lname').value.trim();
+    const email = document.getElementById('s-email').value.trim();
+    const pass  = document.getElementById('s-pass').value;
+    const ref   = document.getElementById('s-ref').value.trim();
+
+    if (!fname||!lname||!email||!pass) return showAlert('signup-alert','Please fill all required fields.','error');
+    if (pass.length < 8) return showAlert('signup-alert','Password must be at least 8 characters.','error');
+
+    setLoading('signup', true, '');
+    try {
+      const r = await fetch('api/register.php', {
+        method:'POST',
+        headers:{'Content-Type':'application/json'},
+        body: JSON.stringify({
+          first_name:fname,
+          last_name:lname,
+          email,
+          password:pass,
+          referral_code:ref
+        })
+      });
+
+      const d = await r.json();
+
+      if (d.success) {
+        showAlert('signup-alert','🎉 Account created! Redirecting…','success');
+        setTimeout(() => window.location.href = 'dashboard.html', 1200);
+      } else {
+        showAlert('signup-alert', d.error || 'Registration failed.', 'error');
+        setLoading('signup', false, 'Start Earning for Free →');
+      }
+    } catch(e) {
+      showAlert('signup-alert','Server error. Try again.','error');
+      setLoading('signup', false, 'Start Earning for Free →');
+    }
+  }
+
+  async function doLogin() {
+    const email = document.getElementById('l-email').value.trim();
+    const pass  = document.getElementById('l-pass').value;
+
+    if (!email || !pass) {
+      return showAlert('login-alert','Email and password are required.','error');
+    }
+
+    setLoading('login', true, '');
+
+    try {
+      const r = await fetch('api/login.php', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        credentials: 'include',
+        body: JSON.stringify({
+          email: email,
+          password: pass
+        })
+      });
+
+      const d = await r.json();
+
+      if (d.success) {
+        showAlert('login-alert','✅ Login successful! Redirecting…','success');
+        setTimeout(() => {
+          window.location.href = 'dashboard.html';
+        }, 800);
+      } else {
+        showAlert('login-alert', d.error || 'Login failed.', 'error');
+        setLoading('login', false, 'Sign In to Dashboard →');
+      }
+
+    } catch(e) {
+      showAlert('login-alert','Server error. Try again.','error');
+      setLoading('login', false, 'Sign In to Dashboard →');
+    }
+  }
+
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Enter') return;
+    document.getElementById('login-form').classList.contains('active')
+      ? doLogin()
+      : doSignup();
+  });
+</script>

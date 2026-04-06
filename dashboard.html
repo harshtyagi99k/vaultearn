@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Dashboard — VaultEarn</title>
+  <link rel="stylesheet" href="style.css"/>
+  <style>
+    body{padding-top:0;display:flex;min-height:100vh}
+    .orb{opacity:.07}
+
+    /* SIDEBAR */
+    .sb{position:fixed;left:0;top:0;width:240px;height:100vh;background:var(--bg-secondary);border-right:1px solid var(--border);display:flex;flex-direction:column;z-index:100;padding:26px 18px;overflow-y:auto}
+    .sb-logo{font-family:'Clash Display',sans-serif;font-size:1.4rem;font-weight:700;color:var(--gold);text-decoration:none;display:flex;align-items:center;gap:10px;margin-bottom:32px;padding-bottom:22px;border-bottom:1px solid var(--border)}
+    .sb-logo span{color:var(--text-primary)}
+    .sb-label{font-size:.65rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--text-muted);margin:20px 0 8px 12px}
+    .sb-link{display:flex;align-items:center;gap:11px;padding:10px 13px;border-radius:var(--radius-sm);color:var(--text-secondary);text-decoration:none;font-size:.86rem;font-weight:500;transition:.2s;margin-bottom:2px;border:1px solid transparent;cursor:pointer;background:none;width:100%;font-family:'Sora',sans-serif}
+    .sb-link:hover{background:var(--bg-card);color:var(--text-primary)}
+    .sb-link.on{background:rgba(240,180,41,.1);color:var(--gold);border-color:var(--border-gold)}
+    .sb-link .ic{font-size:1rem;width:22px;text-align:center}
+    .sb-wallet{margin-top:auto;background:var(--bg-card);border:1px solid var(--border-gold);border-radius:var(--radius-md);padding:18px}
+    .wl-lbl{font-size:.7rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px}
+    .wl-bal{font-family:'Clash Display',sans-serif;font-size:1.9rem;color:var(--gold);letter-spacing:-1px;font-weight:700;line-height:1;margin-bottom:12px}
+    .wl-btn{width:100%;padding:9px;background:var(--gold);color:#000;border:none;border-radius:7px;font-family:'Sora',sans-serif;font-size:.8rem;font-weight:700;cursor:pointer;transition:.3s}
+    .wl-btn:hover{background:#fff}
+
+    /* MAIN */
+    .main{margin-left:240px;flex:1;padding:34px 38px;min-height:100vh}
+    .dh{display:flex;align-items:center;justify-content:space-between;margin-bottom:32px}
+    .dh h1{font-size:1.75rem;letter-spacing:-1px}
+    .dh h1 em{color:var(--gold);font-style:normal}
+    .dh p{color:var(--text-secondary);font-size:.86rem;margin-top:4px}
+    .ua{display:flex;align-items:center;gap:12px}
+    .av{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--cyan));display:flex;align-items:center;justify-content:center;font-size:1.2rem;border:2px solid var(--border-gold)}
+
+    /* STAT CARDS */
+    .sc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:24px}
+    .sc{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-md);padding:20px;transition:all .3s;position:relative;overflow:hidden}
+    .sc::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--gold);opacity:0;transition:.3s}
+    .sc:hover::before{opacity:1}
+    .sc:hover{border-color:var(--border-gold);transform:translateY(-3px)}
+    .sc .ic{font-size:1.4rem;margin-bottom:12px;display:block}
+    .sc .val{font-family:'Clash Display',sans-serif;font-size:1.65rem;font-weight:700;letter-spacing:-1px;line-height:1;margin-bottom:4px}
+    .sc .lbl{font-size:.72rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:1px}
+    .sc .chg{font-size:.72rem;margin-top:7px;color:var(--green)}
+
+    /* CONTENT GRID */
+    .cg{display:grid;grid-template-columns:1fr 295px;gap:20px}
+    .panel{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-md);overflow:hidden;margin-bottom:18px}
+    .ph{padding:16px 20px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+    .ph h3{font-size:.92rem}
+    .pb{padding:14px}
+
+    /* OFFER ITEM */
+    .oi{display:flex;align-items:center;gap:12px;padding:12px;border-radius:var(--radius-sm);border:1px solid transparent;transition:.2s;margin-bottom:5px}
+    .oi:hover:not(.done-item){background:var(--bg-card-hover);border-color:var(--border)}
+    .oi.done-item{opacity:.55}
+    .oi-ic{width:44px;height:44px;border-radius:var(--radius-sm);background:var(--bg-secondary);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0}
+    .oi-info{flex:1;min-width:0}
+    .oi-name{font-size:.86rem;font-weight:600;margin-bottom:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .oi-meta{font-size:.72rem;color:var(--text-muted)}
+    .oi-pay{font-family:'Clash Display',sans-serif;font-size:1rem;color:var(--gold);font-weight:700;flex-shrink:0}
+    .oi-btn{padding:6px 12px;background:rgba(240,180,41,.1);border:1px solid var(--border-gold);color:var(--gold);border-radius:6px;font-size:.72rem;font-weight:700;cursor:pointer;transition:.2s;white-space:nowrap;font-family:'Sora',sans-serif;flex-shrink:0}
+    .oi-btn:hover:not(:disabled){background:var(--gold);color:#000}
+    .oi-btn:disabled{opacity:.7;cursor:not-allowed}
+    .oi-btn.pending{background:rgba(240,180,41,.08);color:#888;border-color:rgba(255,255,255,.1)}
+    .oi-btn.approved{background:rgba(0,230,118,.08);color:var(--green);border-color:rgba(0,230,118,.2)}
+
+    /* FILTER TABS */
+    .filter-tabs{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}
+    .ftab{padding:5px 13px;border-radius:100px;font-size:.74rem;font-weight:600;cursor:pointer;border:1px solid var(--border);background:transparent;color:var(--text-muted);transition:.2s;font-family:'Sora',sans-serif}
+    .ftab:hover{color:var(--text-primary)}
+    .ftab.on{background:rgba(240,180,41,.1);color:var(--gold);border-color:var(--border-gold)}
+
+    /* ACTIVITY */
+    .ai{display:flex;align-items:flex-start;gap:10px;padding:10px 0;border-bottom:1px solid var(--border)}
+    .ai:last-child{border-bottom:none}
+    .ai-dot{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.85rem;flex-shrink:0;background:rgba(240,180,41,.1)}
+    .ai-txt{font-size:.78rem;line-height:1.6;flex:1;color:var(--text-secondary)}
+    .ai-txt strong{color:var(--text-primary);font-weight:600}
+    .ai-time{font-size:.68rem;color:var(--text-muted)}
+    .ai-amt{font-family:'Clash Display',sans-serif;font-size:.88rem;color:var(--green);font-weight:700;flex-shrink:0}
+
+    /* STREAK DAYS */
+    .streak-row{display:flex;gap:5px;margin-top:12px}
+    .sd{flex:1;aspect-ratio:1;border-radius:5px;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:.66rem;font-weight:700;color:var(--text-muted)}
+    .sd.done{background:var(--gold);color:#000;border-color:var(--gold)}
+    .sd.today{background:rgba(240,180,41,.15);border-color:var(--gold);color:var(--gold)}
+
+    /* PROGRESS BAR */
+    .pbar{width:100%;height:5px;background:rgba(255,255,255,.05);border-radius:100px;overflow:hidden;margin-top:6px}
+    .pfill{height:100%;background:linear-gradient(90deg,var(--gold),var(--cyan));border-radius:100px;transition:width 1.2s ease}
+
+    /* REFERRAL */
+    .ref-code{background:var(--bg-primary);border:1px dashed var(--border-gold);border-radius:var(--radius-sm);padding:11px 14px;font-family:'Clash Display',sans-serif;font-size:1.1rem;color:var(--gold);letter-spacing:3px;text-align:center;cursor:pointer;margin:10px 0;transition:.2s}
+    .ref-code:hover{background:rgba(240,180,41,.05)}
+
+    /* MODAL */
+    .modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.82);z-index:1000;display:none;align-items:center;justify-content:center;backdrop-filter:blur(8px);padding:20px}
+    .modal-overlay.open{display:flex}
+    .modal-box{background:var(--bg-secondary);border:1px solid var(--border-gold);border-radius:var(--radius-xl);padding:42px;width:100%;max-width:440px;position:relative}
+    .modal-close{position:absolute;top:14px;right:18px;background:none;border:none;color:var(--text-muted);font-size:1.3rem;cursor:pointer}
+    .modal-close:hover{color:var(--text-primary)}
+    .modal-box h2{font-size:1.35rem;margin-bottom:5px;letter-spacing:-.5px}
+    .modal-box .sub{color:var(--text-secondary);font-size:.84rem;margin-bottom:22px}
+    .modal-box label{display:block;font-size:.74rem;font-weight:600;color:var(--text-secondary);text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px;margin-top:14px}
+    .modal-box input,.modal-box select{width:100%;padding:11px 14px;background:rgba(255,255,255,.05);border:1px solid var(--border);border-radius:var(--radius-sm);color:var(--text-primary);font-family:'Sora',sans-serif;font-size:.9rem;outline:none;transition:.3s}
+    .modal-box input:focus,.modal-box select:focus{border-color:var(--gold);background:rgba(240,180,41,.04)}
+    .modal-box select option{background:var(--bg-secondary)}
+    .modal-btn{width:100%;padding:14px;background:var(--gold);color:#000;border:none;border-radius:var(--radius-sm);font-family:'Sora',sans-serif;font-size:.95rem;font-weight:700;cursor:pointer;transition:.3s;margin-top:18px;display:flex;align-items:center;justify-content:center;gap:8px}
+    .modal-btn:hover:not(:disabled){background:#fff}
+    .modal-btn:disabled{opacity:.6;cursor:not-allowed}
+    .modal-alert{padding:10px 14px;border-radius:8px;font-size:.82rem;margin-top:10px;display:none}
+    .modal-alert.error{background:rgba(255,85,85,.1);border:1px solid rgba(255,85,85,.3);color:#ff6666;display:block}
+    .modal-alert.success{background:rgba(0,230,118,.1);border:1px solid rgba(0,230,118,.3);color:#00e676;display:block}
+
+    /* OFFER DETAIL MODAL */
+    .od-steps{background:var(--bg-primary);border-radius:var(--radius-sm);padding:14px 16px;margin:14px 0;font-size:.82rem;color:var(--text-secondary);line-height:1.8;border:1px solid var(--border)}
+    .od-steps strong{color:var(--text-primary)}
+    .proof-inp{width:100%;margin-top:10px;padding:10px 14px;background:rgba(255,255,255,.05);border:1px solid var(--border);border-radius:var(--radius-sm);color:var(--text-primary);font-family:'Sora',sans-serif;font-size:.84rem;outline:none;resize:none;min-height:70px}
+    .proof-inp:focus{border-color:var(--gold)}
+
+    /* TOAST */
+    .ts-stack{position:fixed;bottom:22px;right:22px;z-index:2000;display:flex;flex-direction:column;gap:8px;pointer-events:none}
+    .ts{background:rgba(10,10,20,.96);border-radius:10px;padding:13px 17px;font-size:.82rem;color:#f0f0f8;backdrop-filter:blur(20px);box-shadow:0 8px 32px rgba(0,0,0,.6);max-width:300px;animation:tsIn .3s ease;pointer-events:auto;font-family:'Sora',sans-serif;border:1px solid rgba(255,255,255,.08)}
+    .ts.suc{border-color:rgba(0,230,118,.3)}
+    .ts.err{border-color:rgba(255,85,85,.3)}
+    @keyframes tsIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+
+    /* SKELETON */
+    .skel{background:linear-gradient(90deg,rgba(255,255,255,.04) 25%,rgba(255,255,255,.08) 50%,rgba(255,255,255,.04) 75%);background-size:200% 100%;animation:shim 1.5s infinite;border-radius:8px}
+    @keyframes shim{0%{background-position:200% 0}100%{background-position:-200% 0}}
+
+    @media(max-width:1100px){.sc-grid{grid-template-columns:repeat(2,1fr)}.cg{grid-template-columns:1fr}}
+    @media(max-width:768px){.sb{display:none}.main{margin-left:0;padding:20px}}
+  </style>
+</head>
+<body>
+<canvas id="bg-canvas"></canvas>
+<div class="orb orb-1"></div>
+<div class="orb orb-2"></div>
+
+<!-- ─── WITHDRAW MODAL ─── -->
+<div class="modal-overlay" id="wd-modal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeWd()">✕</button>
+    <h2>💸 Withdraw Funds</h2>
+    <div class="sub">Enter details below. Payment processed within 24-48 hours manually.</div>
+    <div class="modal-alert" id="wd-alert"></div>
+    <label>Amount ($) — Your balance: <span id="wd-max-bal">$0.00</span></label>
+    <input type="number" id="wd-amt" placeholder="Minimum $1.00" step=".01" min="1"/>
+    <label>Payment Method</label>
+    <select id="wd-method">
+      <option value="paypal">💳 PayPal</option>
+      <option value="upi">📱 UPI (India — GPay/PhonePe)</option>
+      <option value="bitcoin">₿ Bitcoin (BTC)</option>
+      <option value="ethereum">Ξ Ethereum (ETH)</option>
+      <option value="giftcard">🎁 Gift Card</option>
+    </select>
+    <label>Your Account / Address / UPI ID</label>
+    <input type="text" id="wd-account" placeholder="PayPal email / UPI ID / Crypto wallet address"/>
+    <button class="modal-btn" id="wd-submit-btn" onclick="submitWd()">
+      <span id="wd-btn-txt">Submit Withdrawal Request →</span>
+    </button>
+    <div style="text-align:center;font-size:.74rem;color:var(--text-muted);margin-top:12px">
+      ✓ Reviewed daily &nbsp;|&nbsp; ✓ Paid manually within 48h &nbsp;|&nbsp; ✓ Min $1
+    </div>
+  </div>
+</div>
+
+<!-- ─── OFFER DETAIL MODAL ─── -->
+<div class="modal-overlay" id="offer-modal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeOffer()">✕</button>
+    <div id="om-icon" style="font-size:2.5rem;margin-bottom:12px">🎯</div>
+    <h2 id="om-title">Offer Title</h2>
+    <div class="sub" id="om-desc">Description</div>
+    <div style="display:flex;gap:10px;margin-bottom:14px;flex-wrap:wrap">
+      <span id="om-pay" style="color:var(--gold);font-family:'Clash Display',sans-serif;font-size:1.3rem;font-weight:700"></span>
+      <span id="om-diff" class="tag tag-easy" style="padding:4px 12px;border-radius:100px;font-size:.72rem;font-weight:700"></span>
+    </div>
+    <strong style="font-size:.8rem;color:var(--text-secondary);text-transform:uppercase;letter-spacing:1px">How to Complete:</strong>
+    <div class="od-steps" id="om-steps"></div>
+    <div class="modal-alert" id="om-alert"></div>
+    <label>Proof / Confirmation (optional — screenshot description)</label>
+    <textarea class="proof-inp" id="om-proof" placeholder="e.g. Completed survey ID 12345 / Downloaded app, username: john123"></textarea>
+    <button class="modal-btn" id="om-submit-btn" onclick="submitOffer()">
+      <span id="om-btn-txt">✅ I Completed This Offer</span>
+    </button>
+    <div style="text-align:center;font-size:.74rem;color:var(--text-muted);margin-top:10px">
+      After you submit, we review within 24h and credit your balance.
+    </div>
+  </div>
+</div>
+
+<!-- ─── SIDEBAR ─── -->
+<aside class="sb">
+  <a href="index.html" class="sb-logo"><div class="logo-icon">💰</div>Vault<span>Earn</span></a>
+  <div class="sb-label">Main</div>
+  <a class="sb-link on"><span class="ic">📊</span> Dashboard</a>
+  <button class="sb-link" onclick="setFilter('all')"><span class="ic">🎯</span> All Offers</button>
+  <button class="sb-link" onclick="setFilter('video')"><span class="ic">🎥</span> Watch Videos</button>
+  <button class="sb-link" onclick="setFilter('survey')"><span class="ic">📋</span> Surveys</button>
+  <button class="sb-link" onclick="setFilter('app')"><span class="ic">📱</span> App Downloads</button>
+  <button class="sb-link" onclick="setFilter('game')"><span class="ic">🎮</span> Play Games</button>
+  <button class="sb-link" onclick="setFilter('signup')"><span class="ic">🏦</span> Sign Ups</button>
+  <div class="sb-label">Account</div>
+  <button class="sb-link" onclick="openWd()"><span class="ic">💳</span> Withdraw Cash</button>
+  <a href="api/logout.php" class="sb-link"><span class="ic">🚪</span> Logout</a>
+  <div class="sb-wallet">
+    <div class="wl-lbl">💰 Balance</div>
+    <div class="wl-bal" id="sb-bal">$0.00</div>
+    <button class="wl-btn" onclick="openWd()">Withdraw Now</button>
+  </div>
+</aside>
+
+<!-- ─── MAIN ─── -->
+<main class="main">
+
+  <div class="dh">
+    <div>
+      <h1>Good <em id="greet">morning</em>, <em id="fname">…</em> 👋</h1>
+      <p id="dash-sub">Loading your dashboard…</p>
+    </div>
+    <div class="ua">
+      <div style="text-align:right">
+        <div style="font-size:.86rem;font-weight:600" id="uname-display">—</div>
+        <div style="font-size:.7rem;color:var(--gold);background:rgba(240,180,41,.1);padding:2px 9px;border-radius:100px;border:1px solid var(--border-gold);margin-top:4px;display:inline-block" id="level-badge">Level —</div>
+      </div>
+      <div class="av">🦁</div>
+    </div>
+  </div>
+
+  <!-- STAT CARDS -->
+  <div class="sc-grid">
+    <div class="sc"><span class="ic">💰</span><div class="val" id="sc-bal">$—</div><div class="lbl">Balance</div><div class="chg">Withdraw anytime</div></div>
+    <div class="sc"><span class="ic">📈</span><div class="val" id="sc-earn">$—</div><div class="lbl">Total Earned</div><div class="chg">All time</div></div>
+    <div class="sc"><span class="ic">🔥</span><div class="val" id="sc-streak">—</div><div class="lbl">Day Streak</div><div class="chg" id="streak-msg">Login daily!</div></div>
+    <div class="sc"><span class="ic">👥</span><div class="val" id="sc-refs">—</div><div class="lbl">Referrals</div><div class="chg">$3 each</div></div>
+  </div>
+
+  <!-- MAIN GRID -->
+  <div class="cg">
+
+    <!-- LEFT -->
+    <div>
+      <!-- OFFERS -->
+      <div class="panel">
+        <div class="ph">
+          <h3>🎯 Available Offers</h3>
+          <span id="offers-count" style="font-size:.76rem;color:var(--text-muted)">Loading…</span>
+        </div>
+        <div class="pb">
+          <div class="filter-tabs">
+            <button class="ftab on" onclick="setFilter('all',this)">All</button>
+            <button class="ftab" onclick="setFilter('survey',this)">📋 Surveys</button>
+            <button class="ftab" onclick="setFilter('video',this)">🎥 Videos</button>
+            <button class="ftab" onclick="setFilter('app',this)">📱 Apps</button>
+            <button class="ftab" onclick="setFilter('game',this)">🎮 Games</button>
+            <button class="ftab" onclick="setFilter('signup',this)">🏦 Sign Ups</button>
+          </div>
+          <div id="offers-list">
+            <div class="skel" style="height:60px;margin-bottom:6px"></div>
+            <div class="skel" style="height:60px;margin-bottom:6px"></div>
+            <div class="skel" style="height:60px"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- LEVEL PROGRESS -->
+      <div class="panel">
+        <div class="ph"><h3>⚡ Level Progress</h3><span id="lvl-label" style="font-size:.76rem;color:var(--text-muted)">—</span></div>
+        <div class="pb" style="padding:16px 18px">
+          <div style="display:flex;justify-content:space-between;font-size:.78rem;color:var(--text-secondary);margin-bottom:6px">
+            <span id="xp-cur">0 XP</span><span id="xp-nxt">—</span>
+          </div>
+          <div class="pbar"><div class="pfill" id="xp-bar" style="width:0%"></div></div>
+          <div style="margin-top:12px;font-size:.78rem;color:var(--text-muted)" id="lvl-reward">Complete offers to level up and unlock higher payouts!</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT -->
+    <div>
+      <!-- STREAK -->
+      <div class="panel">
+        <div class="ph"><h3>🔥 Daily Streak</h3><span id="streak-days" style="font-size:.8rem;color:var(--gold)">— days</span></div>
+        <div class="pb" style="padding:14px 16px">
+          <p style="font-size:.78rem;color:var(--text-secondary)">Log in every day to keep your streak and earn bonus multipliers!</p>
+          <div class="streak-row" id="streak-row">
+            <?php /* built by JS */ ?>
+          </div>
+        </div>
+      </div>
+
+      <!-- ACTIVITY -->
+      <div class="panel">
+        <div class="ph"><h3>📜 Activity</h3></div>
+        <div class="pb" style="padding:10px 16px" id="activity-list">
+          <div class="skel" style="height:44px;margin-bottom:6px"></div>
+          <div class="skel" style="height:44px;margin-bottom:6px"></div>
+          <div class="skel" style="height:44px"></div>
+        </div>
+      </div>
+
+      <!-- REFERRAL -->
+      <div class="panel">
+        <div class="ph"><h3>👥 Refer & Earn</h3></div>
+        <div class="pb" style="padding:14px 16px">
+          <p style="font-size:.78rem;color:var(--text-secondary)">Get <strong style="color:var(--gold)">$3</strong> for every friend who signs up using your link!</p>
+          <div class="ref-code" onclick="copyRef()" id="ref-code">LOADING…</div>
+          <div style="text-align:center;font-size:.72rem;color:var(--text-muted)" id="ref-msg">Tap to copy referral link</div>
+        </div>
+      </div>
+
+      <!-- WITHDRAWALS STATUS -->
+      <div class="panel" id="wd-history-panel" style="display:none">
+        <div class="ph"><h3>💳 Withdrawal History</h3></div>
+        <div class="pb" style="padding:10px 16px" id="wd-history-list"></div>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<div class="ts-stack" id="ts-stack"></div>
+
+<script src="app.js"></script>
+<script>
+// ─── STATE ───────────────────────────────────────────
+let _user = null, _allOffers = [], _doneMap = {}, _currentFilter = 'all', _currentOfferData = null;
+
+// ─── INIT ────────────────────────────────────────────
+const hour = new Date().getHours();
+document.getElementById('greet').textContent = hour<12?'morning':hour<17?'afternoon':'evening';
+
+async function loadDashboard() {
+  try {
+    const r = await fetch('api/me.php');
+    if (r.status === 401) { window.location.href = 'login.html'; return; }
+   const d = await r.json();
+
+if (!d.success) {
+  window.location.href = 'login.html';
+  return;
+}
+
+// minimal data (safe)
+_user      = d.user;
+_allOffers = d.offers;
+_doneMap   = d.done_map;
+
+    fillHeader();
+    fillStats();
+    renderOffers();
+    renderActivity(d.activity || []);
+    renderWithdrawals(d.withdrawals || []);
+    buildStreak();
+    fillLevel();
+    document.getElementById('ref-code').textContent = _user.referral_code;
+    document.getElementById('sc-refs').textContent  = d.ref_count;
+  } catch(e) {
+    toast('⚠️ Could not load dashboard. Refresh the page.', 'err');
+  }
+}
+
+function fillHeader() {
+  document.getElementById('fname').textContent        = _user.first_name;
+  document.getElementById('uname-display').textContent= _user.first_name+' '+_user.last_name;
+  document.getElementById('level-badge').textContent  = 'Level '+_user.level+' 🔥';
+  document.getElementById('dash-sub').textContent     = `${_allOffers.filter(o=>!_doneMap[o.id]).length} offers available today!`;
+}
+
+function fillStats() {
+  const bal = parseFloat(_user.balance||0);
+  document.getElementById('sc-bal').textContent    = '$'+bal.toFixed(2);
+  document.getElementById('sc-earn').textContent   = '$'+parseFloat(_user.total_earned||0).toFixed(2);
+  document.getElementById('sc-streak').textContent = _user.streak_days;
+  document.getElementById('sb-bal').textContent    = '$'+bal.toFixed(2);
+  document.getElementById('wd-max-bal').textContent = '$'+bal.toFixed(2);
+  document.getElementById('streak-days').textContent = _user.streak_days+' days';
+  if(_user.streak_days>=3) document.getElementById('streak-msg').textContent='🔥 Keep going!';
+}
+
+function fillLevel() {
+  const thresholds=[0,200,500,1000,2000,3500,5500,8000,11000,15000];
+  const lvl  = parseInt(_user.level)||1;
+  const xp   = parseInt(_user.xp)||0;
+  const cMin = thresholds[lvl-1]||0;
+  const nMax = thresholds[lvl]||15000;
+  const pct  = Math.min(((xp-cMin)/(nMax-cMin))*100,100);
+  document.getElementById('lvl-label').textContent  = 'Level '+lvl+' → '+(lvl+1);
+  document.getElementById('xp-cur').textContent     = xp+' XP';
+  document.getElementById('xp-nxt').textContent     = nMax+' XP needed';
+  document.getElementById('xp-bar').style.width     = pct+'%';
+}
+
+function buildStreak() {
+  const days=['M','T','W','T','F','S','S'];
+  const todayIdx=(new Date().getDay()+6)%7;
+  const streak=parseInt(_user.streak_days)||0;
+  document.getElementById('streak-row').innerHTML = days.map((l,i)=>{
+    const done=i<=(todayIdx-1) && i<streak;
+    const today=i===todayIdx;
+    return `<div class="sd ${today?'today':done?'done':''}">${l}</div>`;
+  }).join('');
+}
+
+// ─── RENDER OFFERS ───────────────────────────────────
+function setFilter(cat, btn) {
+  _currentFilter = cat;
+  document.querySelectorAll('.ftab').forEach(t=>t.classList.remove('on'));
+  if(btn) btn.classList.add('on');
+  renderOffers();
+}
+
+function renderOffers() {
+  const list = document.getElementById('offers-list');
+  let offers = _allOffers;
+  if(_currentFilter !== 'all') offers = offers.filter(o=>o.category===_currentFilter);
+
+  const avail = offers.filter(o=>!_doneMap[o.id]);
+  document.getElementById('offers-count').textContent = avail.length+' available';
+
+  if(!offers.length) {
+    list.innerHTML='<div style="text-align:center;color:var(--text-muted);padding:32px;font-size:.9rem">No offers in this category right now.</div>';
+    return;
+  }
+
+  list.innerHTML = offers.map(o=>{
+    const status = _doneMap[o.id];
+    const isDone = !!status;
+    let btnTxt = 'Start →', btnClass='oi-btn';
+    if(status==='pending')  { btnTxt='⏳ Reviewing'; btnClass='oi-btn pending'; }
+    if(status==='approved') { btnTxt='✅ Paid';      btnClass='oi-btn approved'; }
+    if(status==='rejected') { btnTxt='✗ Rejected';  btnClass='oi-btn'; }
+    const diff = {easy:'#00e676',medium:'#f0b429',hard:'#ff7070'}[o.difficulty]||'#888';
+    return `
+    <div class="oi ${isDone&&status!=='rejected'?'done-item':''}">
+      <div class="oi-ic">${o.icon}</div>
+      <div class="oi-info">
+        <div class="oi-name">${esc(o.title)}</div>
+        <div class="oi-meta" style="color:${diff}">${cap(o.difficulty)}</div>
+      </div>
+      <div class="oi-pay">$${parseFloat(o.payout).toFixed(2)}</div>
+      <button class="${btnClass}"
+        ${isDone&&status!=='rejected'?'disabled':''} 
+        onclick="openOffer(${o.id})" style="${isDone&&status!=='rejected'?'pointer-events:none':''}">
+        ${btnTxt}
+      </button>
+    </div>`;
+  }).join('');
+}
+
+// ─── OFFER DETAIL MODAL ──────────────────────────────
+function openOffer(id) {
+  const o = _allOffers.find(x=>x.id==id);
+  if(!o) return;
+  _currentOfferData = o;
+
+  document.getElementById('om-icon').textContent    = o.icon;
+  document.getElementById('om-title').textContent   = o.title;
+  document.getElementById('om-desc').textContent    = o.description;
+  document.getElementById('om-pay').textContent     = '$'+parseFloat(o.payout).toFixed(2)+' reward';
+  document.getElementById('om-diff').textContent    = cap(o.difficulty);
+  document.getElementById('om-steps').innerHTML     = (o.instructions||'Complete the task as described.').split('\n').map(l=>`<div>${esc(l)}</div>`).join('');
+  document.getElementById('om-proof').value         = '';
+  document.getElementById('om-alert').className     = 'modal-alert';
+  document.getElementById('om-alert').textContent   = '';
+  document.getElementById('om-btn-txt').textContent = '✅ I Completed This Offer';
+  document.getElementById('om-submit-btn').disabled = false;
+
+  const status = _doneMap[o.id];
+  if(status==='pending') {
+    document.getElementById('om-alert').className = 'modal-alert success';
+    document.getElementById('om-alert').textContent = '⏳ You already submitted this offer. We are reviewing it.';
+    document.getElementById('om-submit-btn').disabled = true;
+    document.getElementById('om-btn-txt').textContent = 'Already Submitted';
+  }
+
+  document.getElementById('offer-modal').classList.add('open');
+}
+
+function closeOffer() { document.getElementById('offer-modal').classList.remove('open'); }
+
+async function submitOffer() {
+  if(!_currentOfferData) return;
+  const proof = document.getElementById('om-proof').value.trim();
+  const btn   = document.getElementById('om-submit-btn');
+  btn.disabled = true;
+  document.getElementById('om-btn-txt').textContent = 'Submitting…';
+
+  const r = await fetch('api/complete.php',{
+    method:'POST', headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({offer_id:_currentOfferData.id, proof})
+  });
+  const d = await r.json();
+  const al = document.getElementById('om-alert');
+  if(d.success){
+    al.className='modal-alert success'; al.textContent=d.message;
+    _doneMap[_currentOfferData.id]='pending';
+    renderOffers();
+    toast('✅ Offer submitted! Review within 24h.','suc');
+    setTimeout(closeOffer,3000);
+  } else {
+    al.className='modal-alert error'; al.textContent=d.error||'Error submitting.';
+    btn.disabled=false;
+    document.getElementById('om-btn-txt').textContent='✅ I Completed This Offer';
+  }
+}
+
+// ─── RENDER ACTIVITY ─────────────────────────────────
+function renderActivity(acts) {
+  const el=document.getElementById('activity-list');
+  if(!acts.length){el.innerHTML='<div style="text-align:center;color:var(--text-muted);padding:20px;font-size:.82rem">No activity yet. Complete your first offer!</div>';return;}
+  el.innerHTML=acts.map(a=>`
+    <div class="ai">
+      <div class="ai-dot">💰</div>
+      <div class="ai-txt"><strong>${esc(a.description)}</strong><div class="ai-time">${timeAgo(a.created_at)}</div></div>
+      ${parseFloat(a.amount)>0?`<div class="ai-amt">+$${parseFloat(a.amount).toFixed(2)}</div>`:''}
+    </div>`).join('');
+}
+
+// ─── RENDER WITHDRAWALS ──────────────────────────────
+function renderWithdrawals(wds) {
+  if(!wds.length) return;
+  document.getElementById('wd-history-panel').style.display='block';
+  document.getElementById('wd-history-list').innerHTML=wds.map(w=>{
+    const c={pending:'#f0b429',paid:'#00e676',rejected:'#ff5555'}[w.status]||'#888';
+    return `<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--border)">
+      <div>
+        <div style="font-size:.82rem;font-weight:600">$${parseFloat(w.amount).toFixed(2)} via ${w.method.toUpperCase()}</div>
+        <div style="font-size:.72rem;color:var(--text-muted)">${new Date(w.requested_at).toLocaleDateString('en-IN',{day:'2-digit',month:'short'})}</div>
+      </div>
+      <span style="font-size:.72rem;font-weight:700;color:${c};background:${c}22;padding:3px 10px;border-radius:100px">${cap(w.status)}</span>
+    </div>`;
+  }).join('');
+}
+
+// ─── WITHDRAW MODAL ──────────────────────────────────
+function openWd() {
+  if(_user) document.getElementById('wd-max-bal').textContent='$'+parseFloat(_user.balance).toFixed(2);
+  const al=document.getElementById('wd-alert');
+  al.className='modal-alert'; al.textContent='';
+  document.getElementById('wd-modal').classList.add('open');
+}
+function closeWd() { document.getElementById('wd-modal').classList.remove('open'); }
+document.getElementById('wd-modal').addEventListener('click',e=>{ if(e.target===e.currentTarget)closeWd(); });
+document.getElementById('offer-modal').addEventListener('click',e=>{ if(e.target===e.currentTarget)closeOffer(); });
+
+async function submitWd() {
+  const amt    = parseFloat(document.getElementById('wd-amt').value)||0;
+  const method = document.getElementById('wd-method').value;
+  const acct   = document.getElementById('wd-account').value.trim();
+  const al     = document.getElementById('wd-alert');
+  al.className='modal-alert'; al.textContent='';
+
+  if(amt<1)  { al.className='modal-alert error'; al.textContent='Minimum $1.00 required.'; return; }
+  if(!acct)  { al.className='modal-alert error'; al.textContent='Please enter your payment address.'; return; }
+
+  const btn=document.getElementById('wd-submit-btn');
+  btn.disabled=true;
+  document.getElementById('wd-btn-txt').textContent='Submitting…';
+
+  const r=await fetch('api/withdraw.php',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({amount:amt,method,account:acct})});
+  const d=await r.json();
+  if(d.success){
+    al.className='modal-alert success'; al.textContent='✅ '+d.message;
+    const nb=d.new_balance;
+    document.getElementById('sb-bal').textContent='$'+parseFloat(nb).toFixed(2);
+    document.getElementById('sc-bal').textContent='$'+parseFloat(nb).toFixed(2);
+    if(_user) _user.balance=nb;
+    toast('💸 Withdrawal requested! Check status in history.','suc');
+    setTimeout(closeWd,3500);
+  } else {
+    al.className='modal-alert error'; al.textContent=d.error||'Failed.';
+    btn.disabled=false;
+    document.getElementById('wd-btn-txt').textContent='Submit Withdrawal Request →';
+  }
+}
+
+// ─── REFERRAL COPY ───────────────────────────────────
+function copyRef(){
+  if(!_user) return;
+  const url=window.location.origin+'/login.html?ref='+_user.referral_code;
+  navigator.clipboard.writeText(url).then(()=>{
+    const el=document.getElementById('ref-msg');
+    el.textContent='✓ Copied!'; el.style.color='var(--green)';
+    setTimeout(()=>{el.textContent='Tap to copy referral link';el.style.color='';},3000);
+  });
+}
+
+// ─── UTILS ───────────────────────────────────────────
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function cap(s){return s.charAt(0).toUpperCase()+s.slice(1)}
+function timeAgo(d){
+  const s=(Date.now()-new Date(d))/1000;
+  if(s<60)return 'just now';if(s<3600)return Math.floor(s/60)+'m ago';
+  if(s<86400)return Math.floor(s/3600)+'h ago';return Math.floor(s/86400)+'d ago';
+}
+function toast(msg,type=''){
+  const st=document.getElementById('ts-stack');
+  const el=document.createElement('div');
+  el.className='ts '+(type||'');
+  el.textContent=msg;
+  st.appendChild(el);
+  setTimeout(()=>{el.style.opacity='0';el.style.transition='opacity .3s';setTimeout(()=>el.remove(),300);},4000);
+}
+
+loadDashboard();
+</script>
+</body>
+</html>

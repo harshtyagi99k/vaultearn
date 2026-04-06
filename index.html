@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VaultEarn — Turn Time Into Money</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💰</text></svg>" />
+</head>
+<body>
+
+<!-- Background Elements -->
+<canvas id="bg-canvas"></canvas>
+<div class="orb orb-1"></div>
+<div class="orb orb-2"></div>
+<div class="orb orb-3"></div>
+
+<!-- ─── NAV ─── -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">
+    <div class="logo-icon">💰</div>
+    Vault<span>Earn</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#how">How It Works</a></li>
+    <li><a href="#offers">Earn</a></li>
+    <li><a href="#leaderboard">Leaders</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+  </ul>
+  <div class="nav-cta">
+    <a href="login.html" class="btn-outline">Sign In</a>
+    <a href="login.html" class="btn-primary">Start Earning →</a>
+  </div>
+</nav>
+
+<!-- ─── HERO ─── -->
+<section class="hero">
+
+  <!-- Floating Cards -->
+  <div class="floating-card">
+    <div class="fc-icon fc-gold">💳</div>
+    <div>
+      <div class="fc-label">Latest Payout</div>
+      <div class="fc-value">+$12.50 USD</div>
+    </div>
+  </div>
+  <div class="floating-card">
+    <div class="fc-icon fc-cyan">📊</div>
+    <div>
+      <div class="fc-label">Active Tasks</div>
+      <div class="fc-value">847 Available</div>
+    </div>
+  </div>
+  <div class="floating-card">
+    <div class="fc-icon fc-green">🏆</div>
+    <div>
+      <div class="fc-label">Top Earner Today</div>
+      <div class="fc-value">$142 earned</div>
+    </div>
+  </div>
+
+  <div class="hero-content">
+    <div class="hero-badge">
+      <span class="badge-dot"></span>
+      Live — 12,847 people earning right now
+    </div>
+
+    <h1>
+      Turn Your Free Time<br />Into
+      <span class="gradient-text">Real Money</span>
+    </h1>
+
+    <p>
+      Complete surveys, watch videos, download apps & play games. 
+      Get paid instantly to your PayPal, UPI, or Crypto wallet. 
+      Zero investment. Zero risk. 100% Legit.
+    </p>
+
+    <div class="hero-cta">
+      <a href="login.html" class="btn-primary btn-large">
+        Create Free Account
+        <span>→</span>
+      </a>
+      <a href="#how" class="btn-outline btn-large">See How It Works</a>
+    </div>
+
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <h3>$<span class="counter" data-target="2847291">0</span></h3>
+        <p>Total Paid Out</p>
+      </div>
+      <div class="hero-stat">
+        <h3><span class="counter" data-target="186420">0</span>+</h3>
+        <p>Registered Users</p>
+      </div>
+      <div class="hero-stat">
+        <h3><span class="counter" data-target="847">0</span>+</h3>
+        <p>Daily Offers</p>
+      </div>
+      <div class="hero-stat">
+        <h3>4.<span>9</span>★</h3>
+        <p>User Rating</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── STATS BANNER ─── -->
+<section style="padding: 0 5%; margin: 0; z-index: 2; position: relative;">
+  <div class="stats-banner reveal">
+    <div class="stat-block">
+      <h2>$50+</h2>
+      <p>Avg monthly per user</p>
+    </div>
+    <div class="stat-block">
+      <h2>24h</h2>
+      <p>Instant payout time</p>
+    </div>
+    <div class="stat-block">
+      <h2>$1</h2>
+      <p>Minimum withdrawal</p>
+    </div>
+    <div class="stat-block">
+      <h2>99%</h2>
+      <p>Payment success rate</p>
+    </div>
+  </div>
+</section>
+
+<!-- ─── HOW IT WORKS ─── -->
+<section id="how">
+  <div class="section-header reveal">
+    <div class="section-label">Process</div>
+    <h2 class="section-title">Simple as 1, 2, 3</h2>
+    <p class="section-sub">From signup to your first payout in under 10 minutes. No skills required.</p>
+  </div>
+  <div class="how-grid">
+    <div class="how-card reveal reveal-delay-1">
+      <div class="how-step">Step 01</div>
+      <span class="how-icon">🔐</span>
+      <h3>Create Free Account</h3>
+      <p>Sign up with just your email. No credit card, no documents, no verification needed to start earning.</p>
+    </div>
+    <div class="how-card reveal reveal-delay-2">
+      <div class="how-step">Step 02</div>
+      <span class="how-icon">🎯</span>
+      <h3>Pick Your Tasks</h3>
+      <p>Browse hundreds of offers — surveys, app downloads, videos, games. Choose what fits your time & interest.</p>
+    </div>
+    <div class="how-card reveal reveal-delay-3">
+      <div class="how-step">Step 03</div>
+      <span class="how-icon">✅</span>
+      <h3>Complete & Earn</h3>
+      <p>Finish the task, coins land in your wallet instantly. No waiting, no delays, no nonsense.</p>
+    </div>
+    <div class="how-card reveal reveal-delay-4">
+      <div class="how-step">Step 04</div>
+      <span class="how-icon">💸</span>
+      <h3>Withdraw Anytime</h3>
+      <p>Cash out to PayPal, UPI, Bitcoin, Ethereum or gift cards. Minimum just $1. Processed in 24 hours.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ─── OFFERS ─── -->
+<section id="offers" class="offers-section">
+  <div class="section-header reveal">
+    <div class="section-label">Available Now</div>
+    <h2 class="section-title">Today's Top Offers</h2>
+    <p class="section-sub">Fresh offers added every hour. The faster you act, the more you earn.</p>
+  </div>
+  <div class="offers-grid">
+
+    <div class="offer-card reveal reveal-delay-1">
+      <div class="offer-header">
+        <div class="offer-icon">📋</div>
+        <div class="offer-payout">
+          <div class="offer-payout-amount">$4.50</div>
+          <div class="offer-payout-label">Per complete</div>
+        </div>
+      </div>
+      <div class="offer-name">Consumer Survey — Electronics</div>
+      <div class="offer-desc">Share your opinion about tech products. 15 minutes, simple questions, instant credit.</div>
+      <div class="offer-tags">
+        <span class="tag tag-easy">Easy</span>
+        <span class="tag tag-survey">Survey</span>
+      </div>
+    </div>
+
+    <div class="offer-card reveal reveal-delay-2">
+      <div class="offer-header">
+        <div class="offer-icon">📱</div>
+        <div class="offer-payout">
+          <div class="offer-payout-amount">$8.00</div>
+          <div class="offer-payout-label">Per install</div>
+        </div>
+      </div>
+      <div class="offer-name">Install & Play — Coin Master</div>
+      <div class="offer-desc">Download Coin Master, reach Level 10. Usually takes 20-30 mins. High payout.</div>
+      <div class="offer-tags">
+        <span class="tag tag-medium">Medium</span>
+        <span class="tag tag-game">Game</span>
+      </div>
+    </div>
+
+    <div class="offer-card reveal reveal-delay-3">
+      <div class="offer-header">
+        <div class="offer-icon">🎥</div>
+        <div class="offer-payout">
+          <div class="offer-payout-amount">$0.80</div>
+          <div class="offer-payout-label">Per video</div>
+        </div>
+      </div>
+      <div class="offer-name">Watch Sponsored Videos</div>
+      <div class="offer-desc">Watch 30-second ads from top brands. No task to complete, just watch and earn.</div>
+      <div class="offer-tags">
+        <span class="tag tag-easy">Easy</span>
+      </div>
+    </div>
+
+    <div class="offer-card reveal reveal-delay-1">
+      <div class="offer-header">
+        <div class="offer-icon">🏦</div>
+        <div class="offer-payout">
+          <div class="offer-payout-amount">$25.00</div>
+          <div class="offer-payout-label">Per signup</div>
+        </div>
+      </div>
+      <div class="offer-name">Open a Free Bank Account</div>
+      <div class="offer-desc">Sign up for a digital bank account (no deposit needed). Verified signups earn top reward.</div>
+      <div class="offer-tags">
+        <span class="tag tag-hard">Premium</span>
+      </div>
+    </div>
+
+    <div class="offer-card reveal reveal-delay-2">
+      <div class="offer-header">
+        <div class="offer-icon">🛒</div>
+        <div class="offer-payout">
+          <div class="offer-payout-amount">$6.20</div>
+          <div class="offer-payout-label">Per trial</div>
+        </div>
+      </div>
+      <div class="offer-name">Free Trial — Shopping App</div>
+      <div class="offer-desc">Start a free trial on a premium shopping app. Cancel anytime, keep your earnings.</div>
+      <div class="offer-tags">
+        <span class="tag tag-medium">Medium</span>
+      </div>
+    </div>
+
+    <div class="offer-card reveal reveal-delay-3">
+      <div class="offer-header">
+        <div class="offer-icon">🎮</div>
+        <div class="offer-payout">
+          <div class="offer-payout-amount">$12.00</div>
+          <div class="offer-payout-label">Per milestone</div>
+        </div>
+      </div>
+      <div class="offer-name">Reach VIP Level — Casino Game</div>
+      <div class="offer-desc">Play a free casino-style game and reach VIP status. No real money needed.</div>
+      <div class="offer-tags">
+        <span class="tag tag-hard">Premium</span>
+        <span class="tag tag-game">Game</span>
+      </div>
+    </div>
+
+  </div>
+
+  <div style="text-align:center; margin-top: 44px;">
+    <a href="login.html" class="btn-primary btn-large">View All 847 Offers →</a>
+  </div>
+</section>
+
+<!-- ─── LEADERBOARD ─── -->
+<section id="leaderboard" class="leaderboard-section">
+  <div class="section-header reveal">
+    <div class="section-label">Top Earners</div>
+    <h2 class="section-title">This Month's Leaders</h2>
+    <p class="section-sub">Real users, real earnings. Updated live every hour.</p>
+  </div>
+
+  <div class="leaderboard-table reveal">
+    <div class="lb-header">
+      <span>Rank</span>
+      <span>User</span>
+      <span>Earned</span>
+      <span>Tasks</span>
+    </div>
+
+    <div class="lb-row top-3">
+      <span class="lb-rank rank-1">🥇</span>
+      <div class="lb-user">
+        <div class="lb-avatar">🦁</div>
+        <div>
+          <div class="lb-name">Raj_Mehta92</div>
+          <div class="lb-location">Mumbai, IN</div>
+        </div>
+      </div>
+      <span class="lb-earned">$1,842</span>
+      <span class="lb-tasks">384 tasks</span>
+    </div>
+
+    <div class="lb-row top-3">
+      <span class="lb-rank rank-2">🥈</span>
+      <div class="lb-user">
+        <div class="lb-avatar">🐯</div>
+        <div>
+          <div class="lb-name">CryptoJohn_X</div>
+          <div class="lb-location">Lagos, NG</div>
+        </div>
+      </div>
+      <span class="lb-earned">$1,590</span>
+      <span class="lb-tasks">312 tasks</span>
+    </div>
+
+    <div class="lb-row top-3">
+      <span class="lb-rank rank-3">🥉</span>
+      <div class="lb-user">
+        <div class="lb-avatar">🦊</div>
+        <div>
+          <div class="lb-name">Aisha_Earns</div>
+          <div class="lb-location">Karachi, PK</div>
+        </div>
+      </div>
+      <span class="lb-earned">$1,210</span>
+      <span class="lb-tasks">280 tasks</span>
+    </div>
+
+    <div class="lb-row">
+      <span class="lb-rank" style="color: var(--text-secondary);">4</span>
+      <div class="lb-user">
+        <div class="lb-avatar">🐬</div>
+        <div>
+          <div class="lb-name">SamDev_Pro</div>
+          <div class="lb-location">Dhaka, BD</div>
+        </div>
+      </div>
+      <span class="lb-earned">$980</span>
+      <span class="lb-tasks">201 tasks</span>
+    </div>
+
+    <div class="lb-row">
+      <span class="lb-rank" style="color: var(--text-secondary);">5</span>
+      <div class="lb-user">
+        <div class="lb-avatar">🐉</div>
+        <div>
+          <div class="lb-name">VickyGrind</div>
+          <div class="lb-location">Delhi, IN</div>
+        </div>
+      </div>
+      <span class="lb-earned">$847</span>
+      <span class="lb-tasks">178 tasks</span>
+    </div>
+  </div>
+</section>
+
+<!-- ─── TESTIMONIALS ─── -->
+<section id="reviews">
+  <div class="section-header reveal">
+    <div class="section-label">Reviews</div>
+    <h2 class="section-title">Real People, Real Earnings</h2>
+    <p class="section-sub">Don't just take our word for it. Hear from our community.</p>
+  </div>
+  <div class="testimonials-grid">
+
+    <div class="testimonial-card reveal reveal-delay-1">
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">"I was skeptical at first but after my first $20 withdrawal I was hooked. Now I'm making about $60-80/week just doing surveys in my lunch break."</p>
+      <div class="testimonial-author">
+        <div class="t-avatar">🙋</div>
+        <div>
+          <div class="t-name">Priya Sharma</div>
+          <div class="t-meta">Mumbai • 6 months member</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="testimonial-card reveal reveal-delay-2">
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">"Went from $0 to $1,200/month in 4 months by being consistent. The gaming offers pay the most. This is legit, my PayPal history proves it."</p>
+      <div class="testimonial-author">
+        <div class="t-avatar">👨‍💻</div>
+        <div>
+          <div class="t-name">Adewale O.</div>
+          <div class="t-meta">Lagos • 8 months member</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="testimonial-card reveal reveal-delay-3">
+      <div class="stars">★★★★☆</div>
+      <p class="testimonial-text">"Super easy to use. I like that withdrawals go to UPI directly. I withdraw every week. The only thing I wish is more offers in my region."</p>
+      <div class="testimonial-author">
+        <div class="t-avatar">👩</div>
+        <div>
+          <div class="t-name">Ananya K.</div>
+          <div class="t-meta">Bangalore • 3 months member</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ─── CTA ─── -->
+<section class="cta-section">
+  <div class="cta-box reveal">
+    <h2 class="gradient-text">Start Earning Today</h2>
+    <p>Join 186,000+ users already making money on VaultEarn. Free forever. No tricks.</p>
+    <a href="login.html" class="btn-primary btn-large">
+      Create Free Account →
+    </a>
+    <div style="margin-top: 24px; font-size: 0.8rem; color: var(--text-muted);">
+      ✓ No credit card &nbsp;&nbsp; ✓ Instant access &nbsp;&nbsp; ✓ Withdraw from $1
+    </div>
+  </div>
+</section>
+
+<!-- ─── FOOTER ─── -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="#" class="nav-logo" style="margin-bottom: 0;">
+        <div class="logo-icon">💰</div>
+        Vault<span>Earn</span>
+      </a>
+      <p>The world's most rewarding platform for completing online tasks. Trusted by 186,000+ earners worldwide.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Earn</h4>
+      <ul>
+        <li><a href="#">Surveys</a></li>
+        <li><a href="#">App Downloads</a></li>
+        <li><a href="#">Watch Videos</a></li>
+        <li><a href="#">Play Games</a></li>
+        <li><a href="#">Refer Friends</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Blog</a></li>
+        <li><a href="#">Advertise</a></li>
+        <li><a href="#">Careers</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Support</h4>
+      <ul>
+        <li><a href="#">Help Center</a></li>
+        <li><a href="#">Contact Us</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms of Service</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 VaultEarn. All rights reserved.</span>
+    <span>Made with ❤️ for earners worldwide</span>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
